@@ -1,0 +1,782 @@
+<!DOCTYPE html>
+<html lang="km">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MSN Super Apps v4.0 — ប្រព័ន្ធអភិបាលកិច្ច និងបណ្ដាញសេដ្ឋកិច្ច MSN</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+        <link rel="stylesheet" href="css/style.css">
+
+</head>
+<body class="bg-slate-50 text-slate-800 dark:bg-slate-950 dark:text-slate-100 min-h-screen transition-colors duration-200">
+    <div class="flex min-h-screen">
+        <!-- Mobile Overlay -->
+        <div id="sidebarOverlay" onclick="toggleSidebar(false)" class="fixed inset-0 bg-slate-950/60 z-30 hidden lg:hidden"></div>
+
+        <!-- Sidebar -->
+        <aside id="sidebar" class="fixed lg:static inset-y-0 left-0 z-40 w-72 bg-white dark:bg-slate-900 border-r border-slate-200 dark:border-slate-800 transform -translate-x-full lg:translate-x-0 transition-transform duration-200 flex flex-col">
+            <div class="p-5 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between">
+                <div class="flex items-center gap-3 cursor-pointer" onclick="switchTab('dashboard', true)">
+                    <div class="w-10 h-10 rounded-xl navy-gradient text-amber-300 flex items-center justify-center font-extrabold shadow">
+                        MSN
+                    </div>
+                    <div>
+                        <div class="font-extrabold text-sm tracking-tight text-slate-900 dark:text-white">MSN Super Apps</div>
+                        <div class="text-[11px] text-emerald-600 dark:text-emerald-400 font-semibold">v4.0 • Governance Ready</div>
+                    </div>
+                </div>
+                <button onclick="toggleSidebar(false)" class="lg:hidden p-2 rounded-lg text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-800" aria-label="Close menu">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <nav class="flex-1 p-3 space-y-1 overflow-y-auto">
+                <button id="nav-governance" onclick="switchTab('governance', true)" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-semibold transition">
+                    <i class="fa-solid fa-sitemap w-5 text-center"></i>
+                    <span data-i18n="nav_governance">អភិបាលកិច្ច & រចនាសម្ព័ន្ធ</span>
+                </button>
+                <button id="nav-dashboard" onclick="switchTab('dashboard', true)" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-semibold transition">
+                    <i class="fa-solid fa-gauge-high w-5 text-center"></i>
+                    <span data-i18n="nav_dashboard">ផ្ទាំងគ្រប់គ្រងរួម</span>
+                </button>
+                <button id="nav-ai" onclick="switchTab('ai', true)" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-semibold transition">
+                    <i class="fa-solid fa-wand-magic-sparkles w-5 text-center text-amber-500"></i>
+                    <span data-i18n="nav_ai">AI Copilot មហាសិរី</span>
+                </button>
+                <button id="nav-rules" onclick="switchTab('rules', true)" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-semibold transition">
+                    <i class="fa-solid fa-scale-balanced w-5 text-center"></i>
+                    <span data-i18n="nav_rules">គោលការណ៍ទាំង ១០</span>
+                </button>
+                <button id="nav-academy" onclick="switchTab('academy', true)" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-semibold transition">
+                    <i class="fa-solid fa-graduation-cap w-5 text-center"></i>
+                    <span data-i18n="nav_academy">MSN Academy (ស្ពានជីវិត)</span>
+                </button>
+                <button id="nav-calculator" onclick="switchTab('calculator', true)" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-semibold transition">
+                    <i class="fa-solid fa-calculator w-5 text-center"></i>
+                    <span data-i18n="nav_calculator">គណនា PV & MSN-Coin</span>
+                </button>
+                <button id="nav-marketplace" onclick="switchTab('marketplace', true)" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-semibold transition">
+                    <i class="fa-solid fa-store w-5 text-center"></i>
+                    <span data-i18n="nav_marketplace">ទីផ្សារពាណិជ្ជកម្ម</span>
+                </button>
+                <button id="nav-investors" onclick="switchTab('investors', true)" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-semibold transition">
+                    <i class="fa-solid fa-coins w-5 text-center"></i>
+                    <span data-i18n="nav_investors">ភាគហ៊ុនិក & MSN-ACC</span>
+                </button>
+                <button id="nav-reports" onclick="switchTab('reports', true)" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-semibold transition">
+                    <i class="fa-solid fa-file-contract w-5 text-center"></i>
+                    <span data-i18n="nav_reports">របាយការណ៍ ISO & ESG</span>
+                </button>
+            </nav>
+
+            <div class="p-4 border-t border-slate-200 dark:border-slate-800 space-y-2 text-xs">
+                <button onclick="openQrModal()" class="w-full p-2.5 rounded-xl bg-blue-50 dark:bg-blue-950/60 border border-blue-200 dark:border-blue-800 text-blue-900 dark:text-blue-200 font-bold flex items-center justify-between hover:bg-blue-100 dark:hover:bg-blue-900/60 transition">
+                    <span class="flex items-center gap-2"><i class="fa-solid fa-qrcode"></i> <span id="sidebarMemberCode">MSN-000168</span></span>
+                    <span class="text-[10px] px-2 py-0.5 rounded-full bg-emerald-500 text-white">e-KYC</span>
+                </button>
+                <div class="flex items-center justify-between text-slate-500 dark:text-slate-400 pt-1">
+                    <span>រាជធានី-ខេត្ត</span>
+                    <span class="font-bold text-blue-600 dark:text-blue-400">25 / 25</span>
+                </div>
+                <div class="flex items-center justify-between text-slate-500 dark:text-slate-400">
+                    <span>ប្រធានបម្រុង CTO</span>
+                    <span class="font-semibold text-slate-700 dark:text-slate-200">ហួកាំង ថារ៉ា</span>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Column -->
+        <div class="flex-1 flex flex-col min-w-0">
+            <!-- Header -->
+            <header class="sticky top-0 z-20 bg-white/90 dark:bg-slate-900/90 backdrop-blur border-b border-slate-200 dark:border-slate-800 px-4 sm:px-6 py-3.5 flex items-center justify-between gap-3">
+                <div class="flex items-center gap-3 min-w-0">
+                    <button onclick="toggleSidebar(true)" class="lg:hidden p-2.5 rounded-xl border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200" aria-label="Open menu">
+                        <i class="fa-solid fa-bars"></i>
+                    </button>
+                    <h1 id="pageTitle" class="text-base sm:text-xl font-extrabold truncate text-slate-900 dark:text-white">អភិបាលកិច្ច & រចនាសម្ព័ន្ធ</h1>
+                </div>
+
+                <div class="flex items-center gap-2 shrink-0">
+                    <div class="hidden sm:flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-amber-50 dark:bg-amber-950/50 border border-amber-200 dark:border-amber-800 text-xs font-bold text-amber-800 dark:text-amber-300">
+                        <i class="fa-solid fa-coins"></i>
+                        <span>1 MSN-Coin = 369 ៛</span>
+                    </div>
+
+                    <button onclick="openQrModal()" class="p-2.5 rounded-xl border border-slate-200 dark:border-slate-700 text-blue-600 dark:text-blue-400 hover:bg-slate-50 dark:hover:bg-slate-800" title="QR Code សមាជិក">
+                        <i class="fa-solid fa-qrcode"></i>
+                    </button>
+
+                    <div class="relative">
+                        <button onclick="toggleLangMenu()" class="px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 text-xs font-bold flex items-center gap-1.5 hover:bg-slate-50 dark:hover:bg-slate-800">
+                            <i class="fa-solid fa-language text-blue-600"></i>
+                            <span id="currentLangLabel">KH</span>
+                        </button>
+                        <div id="langMenu" class="hidden absolute right-0 mt-2 w-36 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl shadow-lg p-1 z-30">
+                            <button onclick="setLanguage('km')" class="w-full text-left px-3 py-1.5 text-xs rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800">ខ្មែរ (KH)</button>
+                            <button onclick="setLanguage('en')" class="w-full text-left px-3 py-1.5 text-xs rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800">English (EN)</button>
+                            <button onclick="setLanguage('ko')" class="w-full text-left px-3 py-1.5 text-xs rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800">한국어 (KO)</button>
+                            <button onclick="setLanguage('zh')" class="w-full text-left px-3 py-1.5 text-xs rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800">中文 (ZH)</button>
+                            <button onclick="setLanguage('ja')" class="w-full text-left px-3 py-1.5 text-xs rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800">日本語 (JA)</button>
+                        </div>
+                    </div>
+
+                    
+                    <!-- Auth Guest Buttons -->
+                    <div id="authGuestActions" class="flex items-center gap-1.5">
+                        <button onclick="MSNAuth.openModal('login')" class="px-3 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold transition">ចូលប្រព័ន្ធ</button>
+                        <button onclick="MSNAuth.openModal('register')" class="hidden sm:inline-flex px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 text-xs font-bold hover:bg-slate-50 dark:hover:bg-slate-800 transition">ចុះឈ្មោះ</button>
+                    </div>
+
+                    <!-- Facebook-style Logged-in User Badge -->
+                    <div id="authUserBadge" class="hidden items-center gap-2 px-2.5 py-1.5 rounded-xl bg-blue-50 dark:bg-blue-950/60 border border-blue-200 dark:border-blue-800">
+                        <div id="authUserAvatar" class="w-7 h-7 rounded-full navy-gradient text-amber-300 text-[11px] font-extrabold flex items-center justify-center shrink-0">MS</div>
+                        <div class="leading-tight hidden sm:block">
+                            <div id="authUserName" class="text-xs font-extrabold text-slate-900 dark:text-white max-w-[140px] truncate">User</div>
+                            <div id="authUserCode" class="text-[10px] font-semibold text-blue-600 dark:text-blue-400">MSN-000169</div>
+                        </div>
+                        <button onclick="MSNAuth.logout()" title="ចាកចេញ" class="ml-1 px-2 py-1 rounded-lg text-[11px] font-bold text-rose-600 hover:bg-rose-100 dark:hover:bg-rose-950/60 transition">
+                            <i class="fa-solid fa-right-from-bracket"></i>
+                        </button>
+                    </div>
+
+                    <button onclick="toggleTheme()" class="p-2.5 rounded-xl border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800" aria-label="Toggle theme">
+                        <i class="fa-solid fa-circle-half-stroke"></i>
+                    </button>
+                </div>
+            </header>
+
+            <!-- Content -->
+            <main class="flex-1 p-4 sm:p-6 max-w-7xl w-full mx-auto space-y-6">
+                <!-- TAB 1: GOVERNANCE -->
+                <section id="tab-governance" class="tab-content space-y-6">
+                    <div class="rounded-3xl navy-gradient text-white p-6 sm:p-8 shadow-xl flex flex-col lg:flex-row lg:items-center justify-between gap-5">
+                        <div class="space-y-2 max-w-3xl">
+                            <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-400/20 text-amber-300 text-xs font-bold border border-amber-300/30">
+                                <i class="fa-solid fa-network-wired"></i>
+                                <span>មែកធាងរចនាសម្ព័ន្ធ ២៥ រាជធានី-ខេត្ត ទូទាំងប្រទេស</span>
+                            </span>
+                            <h2 class="text-2xl sm:text-3xl font-extrabold">អភិបាលកិច្ច & រចនាសម្ព័ន្ធ MSN</h2>
+                            <p class="text-slate-200 text-sm leading-relaxed">
+                                រុករកដ្យាក្រាមមែកធាងពីគណៈកម្មាធិការប្រតិបត្តិ → ការិយាល័យជំនាញ → រាជធានី-ខេត្តទាំង ២៥ → ក្រុង/ស្រុក/ខណ្ឌ → ឃុំ/សង្កាត់ → ភូមិ ដោយគ្មានទិន្នន័យស្ទួន។
+                            </p>
+                        </div>
+                        <div class="flex flex-wrap items-center gap-2 shrink-0">
+                            <span id="orgRoleBadge" class="px-3 py-2 rounded-xl bg-white/15 text-xs font-bold">សិទ្ធិ៖ Admin</span>
+                            <button id="btnToggleOrgRole" onclick="toggleOrgRole()" class="px-4 py-2.5 rounded-xl gold-gradient text-slate-950 font-extrabold text-xs shadow hover:opacity-95">
+                                ប្ដូរ Admin / Exec
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Summary KPIs -->
+                    <div id="exec25ProvinceSummary" class="grid grid-cols-2 lg:grid-cols-4 gap-4"></div>
+
+                    <!-- Search & Filters -->
+                    <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 space-y-4">
+                        <div class="flex flex-col md:flex-row gap-3">
+                            <div class="relative flex-1">
+                                <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-3.5 text-slate-400"></i>
+                                <input id="adminSearchInput" type="text" oninput="renderAdminTreeDiagram()" placeholder="ស្វែងរក រាជធានី-ខេត្ត, ក្រុង/ស្រុក/ខណ្ឌ, ឃុំ/សង្កាត់ ឬភូមិ..." class="w-full pl-10 pr-4 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
+                            </div>
+                            <select id="provinceFilterSelect" onchange="selectProvince(this.value)" class="px-4 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm font-semibold"></select>
+                            <button onclick="resetAdminDrilldown()" class="px-4 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 text-sm font-bold hover:bg-slate-100 dark:hover:bg-slate-800">
+                                កំណត់ឡើងវិញ
+                            </button>
+                        </div>
+                        <div id="adminBreadcrumb" class="text-xs font-semibold text-blue-700 dark:text-blue-400 flex flex-wrap items-center gap-2"></div>
+                    </div>
+
+                    <!-- Interactive Branching Tree -->
+                    <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5">
+                        <div class="flex items-center justify-between mb-4">
+                            <h3 class="font-extrabold text-base text-slate-900 dark:text-white">ដ្យាក្រាមមែកធាងខ្នែង (Branching Tree)</h3>
+                            <span id="treeMatchCount" class="text-xs font-bold px-3 py-1 rounded-full bg-blue-50 text-blue-700 dark:bg-blue-950 dark:text-blue-300"></span>
+                        </div>
+                        <div id="adminTreeDiagram" class="space-y-4"></div>
+                    </div>
+
+                    <!-- 25 Provinces Grid -->
+                    <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5">
+                        <h3 class="font-extrabold text-base text-slate-900 dark:text-white mb-4">បញ្ជីតំណាងទាំង ២៥ រាជធានី-ខេត្ត</h3>
+                        <div id="exec25ProvincesGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3"></div>
+                    </div>
+                </section>
+
+                <!-- TAB 2: DASHBOARD -->
+                <section id="tab-dashboard" class="tab-content hidden space-y-6">
+                    <div class="rounded-3xl navy-gradient text-white p-6 sm:p-8 shadow-xl flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+                        <div class="space-y-2 max-w-3xl">
+                            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-500/20 text-amber-300 text-xs font-semibold border border-amber-400/30">
+                                <i class="fa-solid fa-crown"></i>
+                                <span>ផ្លូវការ • ផែនការយុទ្ធមហាសិរី MSN ២០២៦–២០៤៥</span>
+                            </span>
+                            <h3 class="text-2xl sm:text-3xl font-bold">ផ្ទាំងគ្រប់គ្រងរួម MSN Super Apps</h3>
+                            <p class="text-slate-300 text-sm leading-relaxed">ប្រព័ន្ធឌីជីថលរួមបញ្ចូលគ្នា ភ្ជាប់ធនធានមនុស្ស ៥ ក្រុម (ក–ង), មូលនិធិអប់រំកុមារ, កាក់ MSN-Coin និងបណ្ដាញ ២៥ រាជធានី-ខេត្ត ឆ្ពោះទៅគោលដៅ ២ លានសហគ្រិន និង ៧៨០,០០០ ស្ដុកតូច។</p>
+                        </div>
+                        <button onclick="switchTab('governance')" class="px-5 py-3 rounded-xl gold-gradient text-slate-900 font-bold text-sm shadow-lg hover:opacity-90 shrink-0 flex items-center gap-2">
+                            <i class="fa-solid fa-sitemap"></i>
+                            <span>មើលមែកធាង ២៥ ខេត្ត-ក្រុង</span>
+                        </button>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                        <div class="bg-white dark:bg-slate-900 p-5 rounded-2xl border border-slate-200 dark:border-slate-800">
+                            <div class="text-xs text-slate-500 dark:text-slate-400">ពិន្ទុផ្ទាល់ខ្លួន / ក្រុម (PV/TV)</div>
+                            <div class="text-2xl font-extrabold text-blue-600 dark:text-blue-400 mt-1">1,250 PV</div>
+                            <div class="text-[11px] text-slate-500 mt-1">12,000៛ = 1 PV (Locked)</div>
+                        </div>
+                        <div class="bg-white dark:bg-slate-900 p-5 rounded-2xl border border-slate-200 dark:border-slate-800">
+                            <div class="text-xs text-slate-500 dark:text-slate-400">កាក់មហាសិរី (MSN-Coin)</div>
+                            <div class="text-2xl font-extrabold text-emerald-600 dark:text-emerald-400 mt-1">625 Coins</div>
+                            <div class="text-[11px] text-slate-500 mt-1">2 PV = 1 Coin (369៛)</div>
+                        </div>
+                        <div class="bg-white dark:bg-slate-900 p-5 rounded-2xl border border-slate-200 dark:border-slate-800">
+                            <div class="text-xs text-slate-500 dark:text-slate-400">មូលនិធិអប់រំកុមារ (Lock-up)</div>
+                            <div class="text-2xl font-extrabold text-amber-600 dark:text-amber-400 mt-1">$145.50</div>
+                            <div class="text-[11px] text-slate-500 mt-1">ដកបានតែសម្រាប់ថ្លៃសិក្សា</div>
+                        </div>
+                        <div class="bg-white dark:bg-slate-900 p-5 rounded-2xl border border-slate-200 dark:border-slate-800">
+                            <div class="text-xs text-slate-500 dark:text-slate-400">វឌ្ឍនភាពឡើងតំណែង</div>
+                            <div class="text-2xl font-extrabold text-slate-900 dark:text-white mt-1">72%</div>
+                            <div class="w-full h-2 bg-slate-200 dark:bg-slate-800 rounded-full mt-2 overflow-hidden">
+                                <div class="h-full bg-blue-600 rounded-full" style="width: 72%"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                        <div class="bg-white dark:bg-slate-900 p-5 rounded-2xl border border-slate-200 dark:border-slate-800 space-y-3">
+                            <h4 class="font-extrabold text-base">សរសរស្ដម្ភទាំង ៥ (ធនធានមនុស្ស ក–ង)</h4>
+                            <div class="grid grid-cols-1 gap-2 text-sm">
+                                <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700"><strong>ក្រុម ក៖</strong> កម្លាំងពលកម្ម / ភ្នាក់ងារលក់-ដឹកជញ្ជូន</div>
+                                <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700"><strong>ក្រុម ខ៖</strong> ជំនាញ / បណ្ដុះបណ្ដាល MSN Academy</div>
+                                <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700"><strong>ក្រុម គ៖</strong> ម្ចាស់ទ្រព្យ / តូបស្ដុកតូច (៧៨០,០០០ ស្តុក)</div>
+                                <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700"><strong>ក្រុម ឃ៖</strong> ក្រុមបណ្ដាញសហគ្រិន (គោលដៅ ២ លាននាក់)</div>
+                                <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700"><strong>ក្រុម ង៖</strong> ម្ចាស់អាជីវកម្ម / ដៃគូផលិតក្នុងស្រុក & អន្តរជាតិ</div>
+                            </div>
+                        </div>
+
+                        <div class="bg-white dark:bg-slate-900 p-5 rounded-2xl border border-slate-200 dark:border-slate-800 space-y-3">
+                            <h4 class="font-extrabold text-base">ការបែងចែកផលតបស្នង (រូបមន្តស្នូលទាំង ៦)</h4>
+                            <div class="overflow-x-auto">
+                                <table class="w-full text-left text-sm">
+                                    <thead>
+                                        <tr class="border-b border-slate-200 dark:border-slate-700 text-xs text-slate-500">
+                                            <th class="py-2">ប្រភេទមូលនិធិ</th>
+                                            <th class="py-2 text-right">ភាគរយ</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody class="divide-y divide-slate-100 dark:divide-slate-800">
+                                        <tr><td class="py-2.5">១. ប្រាក់លើកទឹកចិត្តបណ្ដាញ & សមាជិក</td><td class="py-2.5 text-right font-bold text-blue-600">40%</td></tr>
+                                        <tr><td class="py-2.5">២. ម្ចាស់ស្ដុកតូច (Micro-Stock)</td><td class="py-2.5 text-right font-bold text-blue-600">20%</td></tr>
+                                        <tr><td class="py-2.5">៣. មូលនិធិសង្គម & អប់រំកុមារ</td><td class="py-2.5 text-right font-bold text-blue-600">10%</td></tr>
+                                        <tr><td class="py-2.5">៤. ទុនបម្រុងកាក់ MSN-Coin</td><td class="py-2.5 text-right font-bold text-blue-600">10%</td></tr>
+                                        <tr><td class="py-2.5">៥. ប្រតិបត្តិការ & បច្ចេកវិទ្យា</td><td class="py-2.5 text-right font-bold text-blue-600">10%</td></tr>
+                                        <tr><td class="py-2.5">៦. ភាគលាភម្ចាស់ភាគហ៊ុន</td><td class="py-2.5 text-right font-bold text-blue-600">10%</td></tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- TAB 3: AI COPILOT -->
+                <section id="tab-ai" class="tab-content hidden space-y-4">
+                    <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 flex flex-col h-[72vh] min-h-[480px]">
+                        <div class="flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-slate-200 dark:border-slate-800">
+                            <div>
+                                <h3 class="text-lg font-extrabold flex items-center gap-2">
+                                    <i class="fa-solid fa-wand-magic-sparkles text-amber-500"></i>
+                                    <span>AI Copilot ជំនួយការ មហាសិរី MSN</span>
+                                </h3>
+                                <p class="text-xs text-slate-500 dark:text-slate-400">ប្រឹក្សាជីវិត អាជីវកម្ម ហិរញ្ញវត្ថុ មេរៀនស្ពានជីវិត និងតាមដានភាពស្មោះត្រង់</p>
+                            </div>
+                            <span class="px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-700 dark:bg-emerald-950 dark:text-emerald-300 text-xs font-bold">Gemini Smart AI</span>
+                        </div>
+
+                        <div class="flex flex-wrap gap-2 py-3">
+                            <button onclick="askQuickAI('ជួយរៀបចំផែនការគោលដៅជីវិត និងហិរញ្ញវត្ថុគ្រួសារ')" class="px-3 py-1.5 rounded-full bg-slate-100 dark:bg-slate-800 hover:bg-blue-600 hover:text-white text-xs font-semibold transition">🎯 ផែនការជីវិត & ហិរញ្ញវត្ថុ</button>
+                            <button onclick="askQuickAI('បង្កើតមេរៀន MSN Academy (ស្ពានជីវិត) ទាំង ៣ ដំណាក់កាល៖ ឱសថជីវិត គោលដៅជីវិត និងផែនការជីវិត')" class="px-3 py-1.5 rounded-full bg-slate-100 dark:bg-slate-800 hover:bg-blue-600 hover:text-white text-xs font-semibold transition">📚 មេរៀនស្ពានជីវិត (៣ ដំណាក់កាល)</button>
+                            <button onclick="askQuickAI('ជួយវិភាគសេដ្ឋកិច្ច និងរៀបចំផែនការអាជីវកម្ម MSN')" class="px-3 py-1.5 rounded-full bg-slate-100 dark:bg-slate-800 hover:bg-blue-600 hover:text-white text-xs font-semibold transition">💼 វិភាគសេដ្ឋកិច្ច & អាជីវកម្ម</button>
+                            <button onclick="askQuickAI('របៀបវាស់សមត្ថភាពដឹកនាំ ភាពស្មោះត្រង់ និងព្រមានករណីឆបោក/ក្បត់ក្នុងប្រព័ន្ធ MSN')" class="px-3 py-1.5 rounded-full bg-slate-100 dark:bg-slate-800 hover:bg-blue-600 hover:text-white text-xs font-semibold transition">🛡️ តាមដាន & ព្រមានសុវត្ថិភាព</button>
+                            <button onclick="askQuickAI('វិភាគនិន្នាការទីផ្សារ និងយុទ្ធសាស្ត្រពង្រីកស្ដុកតូច MSN ទូទាំង ២៥ រាជធានី-ខេត្ត')" class="px-3 py-1.5 rounded-full bg-amber-50 dark:bg-amber-950/50 text-amber-800 dark:text-amber-300 border border-amber-200 dark:border-amber-800 hover:bg-amber-500 hover:text-slate-950 text-xs font-semibold transition">🌐 វិភាគទីផ្សារ & យុទ្ធសាស្ត្រ</button>
+                        </div>
+
+                        <div id="chatHistory" class="chat-scroll flex-1 overflow-y-auto space-y-3 p-4 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800">
+                            <div class="max-w-[85%] bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-3.5 rounded-2xl text-sm leading-relaxed">
+                                សួស្តី! ខ្ញុំជា <strong>AI Copilot ជំនួយការ របស់មហាសិរី MSN</strong>។ ខ្ញុំអាចជួយអ្នក៖<br>
+                                • ប្រឹក្សាជីវិតឯកជន គ្រួសារ និងអាជីវកម្ម<br>
+                                • វិភាគសេដ្ឋកិច្ច & រៀបចំផែនការហិរញ្ញវត្ថុ<br>
+                                • បង្កើតមេរៀន <strong>ស្ពានជីវិត</strong> (ឱសថជីវិត, គោលដៅជីវិត, ផែនការជីវិត)<br>
+                                • តាមដានភាពស្មោះត្រង់ & ព្រមានករណីឆបោក/កេងប្រវ័ញ្ច។
+                            </div>
+                        </div>
+
+                        <div class="flex gap-2 pt-3">
+                            <input id="aiInput" type="text" onkeypress="if(event.key==='Enter') sendAI()" placeholder="សួរអំពីជីវិត អាជីវកម្ម មេរៀនស្ពានជីវិត ឬ MSN..." class="flex-1 px-4 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
+                            <button onclick="clearAIChat()" title="សម្អាតការជជែក" class="px-3.5 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 text-sm">
+                                <i class="fa-solid fa-rotate-right"></i>
+                            </button>
+                            <button id="aiSendBtn" onclick="sendAI()" class="px-5 py-2.5 rounded-xl navy-gradient text-white font-bold text-sm hover:opacity-95 flex items-center gap-2">
+                                <i class="fa-solid fa-paper-plane"></i>
+                                <span class="hidden sm:inline">ផ្ញើ</span>
+                            </button>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- TAB 4: 10 RULES -->
+                <section id="tab-rules" class="tab-content hidden space-y-4">
+                    <div class="bg-white dark:bg-slate-900 p-5 rounded-2xl border border-slate-200 dark:border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                        <div>
+                            <h3 class="text-xl font-extrabold">គោលការណ៍ផ្លូវការទាំង ១០ របស់ MSN</h3>
+                            <p class="text-xs text-slate-500 dark:text-slate-400">Business Rules & System Logic សម្រាប់ដំណើរការស្វ័យប្រវត្តិ និងតម្លាភាព</p>
+                        </div>
+                        <input id="rulesSearchInput" type="text" oninput="renderRules(this.value)" placeholder="ស្វែងរកគោលការណ៍..." class="px-4 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm">
+                    </div>
+                    <div id="rulesList" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+                </section>
+
+                <!-- TAB 5: ACADEMY -->
+                <section id="tab-academy" class="tab-content hidden space-y-5">
+                    <div class="rounded-3xl navy-gradient text-white p-6 sm:p-7 shadow-xl space-y-3">
+                        <div class="flex flex-wrap items-center justify-between gap-3">
+                            <div>
+                                <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-400/20 text-amber-300 text-xs font-bold border border-amber-300/30">
+                                    <i class="fa-solid fa-book-open"></i>
+                                    <span>MSN-LBA-003 • V1.0 (២០២៦–២០៤៥)</span>
+                                </span>
+                                <h3 class="text-2xl sm:text-3xl font-extrabold mt-2">MSN Academy — កម្មវិធីស្ពានជីវិត (២៤ មេរៀន)</h3>
+                                <p class="text-slate-200 text-xs sm:text-sm mt-1">
+                                    រៀបចំដោយ <strong>មេណ្ឌក៏ មុនី</strong> អគ្គស្ថាបនិក មហាសិរី MSN • ផ្លូវឆ្ពោះទៅរកសុភមង្គល វិបុលភាព និងសង្គមប្រកបដោយសីលធម៌
+                                </p>
+                            </div>
+                            <button onclick="switchTab('ai'); askQuickAI('បង្កើតផែនការបង្រៀនលម្អិតតាមឯកសារ MSN-LBA-003 សម្រាប់មេរៀនស្ពានជីវិត ២៤ មេរៀន និងដំណាក់កាលទាំង ៣ (ឱសថជីវិត គោលដៅជីវិត ផែនការជីវិត)')" class="px-4 py-2.5 rounded-xl gold-gradient text-slate-950 font-extrabold text-xs shadow hover:opacity-95 shrink-0">
+                                <i class="fa-solid fa-wand-magic-sparkles mr-1.5"></i>ឱ្យ AI បង្កើតមេរៀន
+                            </button>
+                        </div>
+                        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-2 text-xs">
+                            <div class="bg-white/10 rounded-xl p-3">
+                                <div class="text-amber-200">ចំនួនមេរៀន</div>
+                                <div class="text-lg font-extrabold">២៤ មេរៀន</div>
+                            </div>
+                            <div class="bg-white/10 rounded-xl p-3">
+                                <div class="text-amber-200">ម៉ោងណែនាំ/មេរៀន</div>
+                                <div class="text-lg font-extrabold">៤ ម៉ោង (២៤០ នាទី)</div>
+                            </div>
+                            <div class="bg-white/10 rounded-xl p-3">
+                                <div class="text-amber-200">ក្រុមគោលដៅ</div>
+                                <div class="text-lg font-extrabold">អាយុ ១៣+ ឆ្នាំ</div>
+                            </div>
+                            <div class="bg-white/10 rounded-xl p-3">
+                                <div class="text-amber-200">វាយតម្លៃ</div>
+                                <div class="text-lg font-extrabold">១០០ ពិន្ទុ</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Sub-navigation inside Academy -->
+                    <div class="bg-white dark:bg-slate-900 p-2 rounded-2xl border border-slate-200 dark:border-slate-800 flex flex-wrap gap-2 text-xs font-bold">
+                        <button id="acad-btn-curriculum" onclick="switchAcademyView('curriculum')" class="acad-sub-btn px-3.5 py-2 rounded-xl bg-blue-600 text-white">កម្មវិធី ២៤ មេរៀន</button>
+                        <button id="acad-btn-manual" onclick="switchAcademyView('manual')" class="acad-sub-btn px-3.5 py-2 rounded-xl text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800">សៀវភៅណែនាំគ្រូ (មេរៀនទី១)</button>
+                        <button id="acad-btn-standards" onclick="switchAcademyView('standards')" class="acad-sub-btn px-3.5 py-2 rounded-xl text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800">ស្តង់ដារ & វាយតម្លៃ</button>
+                        <button id="acad-btn-forms" onclick="switchAcademyView('forms')" class="acad-sub-btn px-3.5 py-2 rounded-xl text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800">ឧបសម្ព័ន្ធ (ទម្រង់អនុវត្ត)</button>
+                    </div>
+
+                    <!-- Academy View 1: 24 Lessons Curriculum -->
+                    <div id="acad-view-curriculum" class="acad-view space-y-4">
+                        <div class="bg-white dark:bg-slate-900 p-4 rounded-2xl border border-slate-200 dark:border-slate-800 flex flex-col md:flex-row gap-3 justify-between">
+                            <div class="flex flex-wrap gap-1.5">
+                                <button onclick="setAcademyPhase('all')" id="phase-all" class="phase-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-900 text-white dark:bg-blue-600">ទាំងអស់ (២៤)</button>
+                                <button onclick="setAcademyPhase(1)" id="phase-1" class="phase-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-100 dark:bg-slate-800">ដំណាក់កាល I (១–៦)</button>
+                                <button onclick="setAcademyPhase(2)" id="phase-2" class="phase-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-100 dark:bg-slate-800">ដំណាក់កាល II (៧–១២)</button>
+                                <button onclick="setAcademyPhase(3)" id="phase-3" class="phase-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-100 dark:bg-slate-800">ដំណាក់កាល III (១៣–១៨)</button>
+                                <button onclick="setAcademyPhase(4)" id="phase-4" class="phase-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-100 dark:bg-slate-800">ដំណាក់កាល IV (១៩–២៤)</button>
+                            </div>
+                            <input id="academySearchInput" type="text" oninput="renderAcademyLessons()" placeholder="ស្វែងរកមេរៀន..." class="px-3.5 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-xs">
+                        </div>
+
+                        <!-- 3 Core Life Bridge Stages Summary -->
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                            <div class="p-4 rounded-2xl bg-blue-50 dark:bg-blue-950/40 border border-blue-200 dark:border-blue-800">
+                                <span class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-blue-600 text-white">ដំណាក់កាលទី ១ • ឱសថជីវិត</span>
+                                <p class="text-xs text-slate-600 dark:text-slate-300 mt-2">ព្យាបាលផ្នត់គំនិត សច្ចៈភាព ភាពស្មោះត្រង់ និងការគោរពខ្លួនឯង។</p>
+                            </div>
+                            <div class="p-4 rounded-2xl bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-800">
+                                <span class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-amber-500 text-slate-950">ដំណាក់កាលទី ២ • គោលដៅជីវិត</span>
+                                <p class="text-xs text-slate-600 dark:text-slate-300 mt-2">កំណត់ចក្ខុវិស័យ SMART ១ឆ្នាំ, ៣ឆ្នាំ, ៥ឆ្នាំ សម្រាប់គ្រួសារ និងសង្គម។</p>
+                            </div>
+                            <div class="p-4 rounded-2xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800">
+                                <span class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-emerald-600 text-white">ដំណាក់កាលទី ៣ • ផែនការជីវិត</span>
+                                <p class="text-xs text-slate-600 dark:text-slate-300 mt-2">អនុវត្តសកម្មភាពប្រចាំថ្ងៃ ហិរញ្ញវត្ថុ ស្ដុកសូន្យរៀល និងកេរដំណែលល្អ។</p>
+                            </div>
+                        </div>
+
+                        <div id="academyLessonsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+                    </div>
+
+                    <!-- Academy View 2: Teacher Master Manual (Lesson 1) -->
+                    <div id="acad-view-manual" class="acad-view hidden bg-white dark:bg-slate-900 p-6 rounded-2xl border border-slate-200 dark:border-slate-800 space-y-5">
+                        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 dark:border-slate-800 pb-3">
+                            <div>
+                                <h4 class="text-lg font-extrabold">សៀវភៅណែនាំបង្រៀនលម្អិត — មេរៀនទី១ (LBA-LESSON-001)</h4>
+                                <p class="text-xs text-slate-500">ការស្គាល់ខ្លួនឯង និងតម្លៃរបស់មនុស្ស (Self-Awareness & Human Values) • រយៈពេល ៤ ម៉ោង</p>
+                            </div>
+                            <span class="px-3 py-1 rounded-full bg-blue-50 dark:bg-blue-950 text-blue-700 dark:text-blue-300 text-xs font-bold">Foundation</span>
+                        </div>
+
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
+                            <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 space-y-1.5">
+                                <div class="font-extrabold text-sm text-blue-700 dark:text-blue-400">៥.៣ ខ្លឹមសារបង្រៀន & ធនធាន ៥ ប្រភេទ</div>
+                                <ul class="list-disc pl-4 space-y-1 text-slate-600 dark:text-slate-300">
+                                    <li>កម្លាំងពលកម្ម និងពេលវេលា</li>
+                                    <li>ចំណេះដឹង និងជំនាញ</li>
+                                    <li>ទ្រព្យសម្បត្តិ និងធនធាន</li>
+                                    <li>ទំនាក់ទំនង និងបណ្ដាញមនុស្ស</li>
+                                    <li>សមត្ថភាពបង្កើត និងគ្រប់គ្រងអាជីវកម្ម</li>
+                                </ul>
+                            </div>
+                            <div class="p-4 rounded-xl bg-amber-50/70 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-800 space-y-1.5">
+                                <div class="font-extrabold text-sm text-amber-800 dark:text-amber-300">៥.៤ ករណីសិក្សា៖ មនុស្សបីនាក់ និងឱកាសមួយ</div>
+                                <p class="text-slate-600 dark:text-slate-300 leading-relaxed">
+                                    មនុស្សទី១ មានជំនាញ (ខ្វះទុន) • មនុស្សទី២ មានទីតាំង/សម្ភារៈ (ខ្វះជំនាញ) • មនុស្សទី៣ មានទំនាក់ទំនងអតិថិជន (ខ្វះផលិតផល)។ គ្រូត្រូវឱ្យក្រុមស្វែងរកដំណោះស្រាយសហការដោយខ្លួនឯង។
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="overflow-x-auto">
+                            <table class="w-full text-left text-xs border border-slate-200 dark:border-slate-700 rounded-xl overflow-hidden">
+                                <thead class="bg-slate-100 dark:bg-slate-800">
+                                    <tr>
+                                        <th class="p-2.5">សកម្មភាព (២៤០ នាទី)</th>
+                                        <th class="p-2.5 text-right">រយៈពេល</th>
+                                    </tr>
+                                </thead>
+                                <tbody class="divide-y divide-slate-200 dark:divide-slate-800">
+                                    <tr><td class="p-2.5">បើកប្រធានបទ និងសំណួរចាប់ផ្ដើម</td><td class="p-2.5 text-right font-bold">២០ នាទី</td></tr>
+                                    <tr><td class="p-2.5">បង្ហាញខ្លឹមសារសិក្សា</td><td class="p-2.5 text-right font-bold">៥០ នាទី</td></tr>
+                                    <tr><td class="p-2.5">ករណីសិក្សា និងពិភាក្សា</td><td class="p-2.5 text-right font-bold">៤០ នាទី</td></tr>
+                                    <tr><td class="p-2.5">សម្រាក</td><td class="p-2.5 text-right font-bold">១០ នាទី</td></tr>
+                                    <tr><td class="p-2.5">សកម្មភាពអនុវត្ត</td><td class="p-2.5 text-right font-bold">៦០ នាទី</td></tr>
+                                    <tr><td class="p-2.5">ឆ្លុះបញ្ចាំង និងបង្ហាញលទ្ធផល</td><td class="p-2.5 text-right font-bold">៣០ នាទី</td></tr>
+                                    <tr><td class="p-2.5">វាយតម្លៃ និងកិច្ចការផ្ទះ</td><td class="p-2.5 text-right font-bold">១០ នាទី</td></tr>
+                                    <tr><td class="p-2.5">សិក្សាដោយខ្លួនឯង (បន្ថែម)</td><td class="p-2.5 text-right font-bold">២០ នាទី</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <!-- Academy View 3: Standards & Assessment -->
+                    <div id="acad-view-standards" class="acad-view hidden grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div class="bg-white dark:bg-slate-900 p-5 rounded-2xl border border-slate-200 dark:border-slate-800 space-y-2 text-xs">
+                            <h4 class="font-extrabold text-base text-blue-700 dark:text-blue-400">៦.១ ស្តង់ដារគ្រូបង្រៀន & ៦.២ សិទ្ធិអ្នកសិក្សា</h4>
+                            <ul class="list-disc pl-4 space-y-1.5 text-slate-600 dark:text-slate-300">
+                                <li>មិនគិតជំនួសអ្នកសិក្សា និងគោរពភាពខុសគ្នា។</li>
+                                <li>រក្សាការសម្ងាត់ព័ត៌មានផ្ទាល់ខ្លួន និងវាយតម្លៃដោយយុត្តិធម៌។</li>
+                                <li><strong>មិនបង្ខំឱ្យទិញផលិតផល ឬចូលរួមវិនិយោគ</strong> ក្នុងថ្នាក់រៀន។</li>
+                                <li>អ្នកសិក្សាមានសិទ្ធិដាក់បណ្ដឹង ឬស្នើសុំពិនិត្យលទ្ធផលឡើងវិញ។</li>
+                            </ul>
+                        </div>
+                        <div class="bg-white dark:bg-slate-900 p-5 rounded-2xl border border-slate-200 dark:border-slate-800 space-y-3 text-xs">
+                            <h4 class="font-extrabold text-base text-emerald-700 dark:text-emerald-400">៥.៧ ប្រព័ន្ធវាយតម្លៃ ១០០ ពិន្ទុ & ផែនការ ៤ ចំណុច</h4>
+                            <div class="grid grid-cols-5 gap-2 text-center font-bold">
+                                <div class="p-2 rounded-lg bg-slate-100 dark:bg-slate-800">អត្តសញ្ញាណ<br><span class="text-blue-600">20</span></div>
+                                <div class="p-2 rounded-lg bg-slate-100 dark:bg-slate-800">ចំណុចខ្លាំង<br><span class="text-blue-600">20</span></div>
+                                <div class="p-2 rounded-lg bg-slate-100 dark:bg-slate-800">តម្លៃមនុស្ស<br><span class="text-blue-600">20</span></div>
+                                <div class="p-2 rounded-lg bg-slate-100 dark:bg-slate-800">ធនធាន<br><span class="text-blue-600">20</span></div>
+                                <div class="p-2 rounded-lg bg-slate-100 dark:bg-slate-800">ផែនការ<br><span class="text-blue-600">20</span></div>
+                            </div>
+                            <p class="text-slate-600 dark:text-slate-300">
+                                ៩០–១០០៖ ល្អប្រសើរ | ៨០–៨៩៖ ល្អ | ៧០–៧៩៖ អាចទទួលយកបាន | &lt;៧០៖ ត្រូវការគាំទ្របន្ថែម។<br>
+                                <strong>គម្រោងបញ្ចប់៖</strong> My Life Plan, My Skill Plan, My Economic Plan, My Social Contribution។
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Academy View 4: Appendices / Implementation Forms -->
+                    <div id="acad-view-forms" class="acad-view hidden bg-white dark:bg-slate-900 p-6 rounded-2xl border border-slate-200 dark:border-slate-800 space-y-4 text-xs">
+                        <h4 class="font-extrabold text-base">ឧបសម្ព័ន្ធ៖ គំរូទម្រង់អនុវត្ត (MSN-LBA-003)</h4>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <div class="p-4 rounded-xl border border-slate-200 dark:border-slate-700 space-y-2.5">
+                                <div class="font-bold text-blue-700 dark:text-blue-400">ក. ទម្រង់ឆ្លុះបញ្ចាំងប្រចាំមេរៀន</div>
+                                <input id="reflLessonNo" type="text" placeholder="លេខមេរៀន (ឧ. មេរៀនទី ១)" class="w-full px-3 py-2 rounded-lg border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800">
+                                <textarea id="reflLearned" rows="2" placeholder="អ្វីដែលខ្ញុំបានរៀន..." class="w-full px-3 py-2 rounded-lg border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800"></textarea>
+                                <textarea id="reflApply" rows="2" placeholder="អ្វីដែលខ្ញុំចង់អនុវត្ត..." class="w-full px-3 py-2 rounded-lg border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800"></textarea>
+                            </div>
+                            <div class="p-4 rounded-xl border border-slate-200 dark:border-slate-700 space-y-2.5">
+                                <div class="font-bold text-emerald-700 dark:text-emerald-400">គ. ទម្រង់អនុម័ត & វាយតម្លៃគ្រូ</div>
+                                <input id="apprPreparedBy" type="text" placeholder="រៀបចំដោយ..." class="w-full px-3 py-2 rounded-lg border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800">
+                                <input id="apprReviewedBy" type="text" placeholder="ពិនិត្យដោយ..." class="w-full px-3 py-2 rounded-lg border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800">
+                                <select id="apprDecision" class="w-full px-3 py-2 rounded-lg border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800">
+                                    <option value="អនុម័ត">សេចក្ដីសម្រេច៖ អនុម័ត</option>
+                                    <option value="អនុម័តដោយមានលក្ខខណ្ឌ">អនុម័តដោយមានលក្ខខណ្ឌ</option>
+                                    <option value="ត្រូវកែសម្រួល">ត្រូវកែសម្រួល</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="flex items-center justify-between gap-3 flex-wrap">
+                            <button onclick="saveAcademyForm()" class="px-4 py-2.5 rounded-xl navy-gradient text-white font-bold">រក្សាទុកទម្រង់</button>
+                            <span id="academyFormStatus" class="text-emerald-600 dark:text-emerald-400 font-semibold"></span>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- TAB 6: CALCULATOR -->
+                <section id="tab-calculator" class="tab-content hidden space-y-4">
+                    <div class="bg-white dark:bg-slate-900 p-6 rounded-2xl border border-slate-200 dark:border-slate-800 space-y-5">
+                        <div>
+                            <h3 class="text-xl font-extrabold">ម៉ាស៊ីនគិតលេខ PV, MSN-Coin & មូលនិធិអប់រំកុមារ</h3>
+                            <p class="text-xs text-slate-500 dark:text-slate-400">រូបមន្តផ្លូវការ៖ ១២,០០០ រៀល = ១ PV • ២ PV = ១ MSN-Coin (៣៦៩ ៛)</p>
+                        </div>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-xs font-bold mb-1.5">ទំហំប្រតិបត្តិការ (រៀល)</label>
+                                <input id="calcAmount" type="number" min="0" step="1000" value="120000" oninput="calculateMSN()" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm font-mono">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold mb-1.5">ភាគរយមូលនិធិអប់រំកុមារ (Lock-up)</label>
+                                <select id="calcEduPercent" onchange="calculateMSN()" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm">
+                                    <option value="0.02">2%</option>
+                                    <option value="0.05" selected>5%</option>
+                                    <option value="0.10">10%</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                            <div class="p-4 rounded-2xl bg-blue-50 dark:bg-blue-950/40 border border-blue-200 dark:border-blue-800">
+                                <div class="text-xs text-slate-500">ពិន្ទុ PV</div>
+                                <div id="resPV" class="text-2xl font-extrabold text-blue-700 dark:text-blue-300 mt-1">0 PV</div>
+                            </div>
+                            <div class="p-4 rounded-2xl bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-800">
+                                <div class="text-xs text-slate-500">កាក់ MSN-Coin</div>
+                                <div id="resCoin" class="text-2xl font-extrabold text-amber-700 dark:text-amber-300 mt-1">0 Coins</div>
+                            </div>
+                            <div class="p-4 rounded-2xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800">
+                                <div class="text-xs text-slate-500">មូលនិធិអប់រំកុមារ</div>
+                                <div id="resEdu" class="text-2xl font-extrabold text-emerald-700 dark:text-emerald-300 mt-1">0 ៛</div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- TAB 7: MARKETPLACE -->
+                <section id="tab-marketplace" class="tab-content hidden space-y-4">
+                    <div class="bg-white dark:bg-slate-900 p-6 rounded-2xl border border-slate-200 dark:border-slate-800 space-y-4">
+                        <div>
+                            <h3 class="text-xl font-extrabold">ទីផ្សារពាណិជ្ជកម្ម MSN</h3>
+                            <p class="text-sm text-slate-500 dark:text-slate-400">ផលិតផលសហគមន៍ ២៥ រាជធានី-ខេត្ត និងការទូទាត់ QR មហាសិរី MSN។</p>
+                        </div>
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                            <div class="p-4 rounded-2xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 flex flex-col justify-between">
+                                <div>
+                                    <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-emerald-100 text-emerald-800">បាត់ដំបង</span>
+                                    <h4 class="font-bold text-sm mt-2">អង្ករផ្កាម្លិះសរីរាង្គ MSN (25kg)</h4>
+                                    <p class="text-xs text-slate-500 mt-1">96,000 ៛ • 8.00 PV</p>
+                                </div>
+                                <button onclick="showToast('បានជ្រើសរើស អង្ករផ្កាម្លិះ (8 PV)')" class="mt-3 w-full py-2 rounded-xl bg-blue-600 text-white text-xs font-bold hover:bg-blue-700">ទិញឥឡូវ</button>
+                            </div>
+                            <div class="p-4 rounded-2xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 flex flex-col justify-between">
+                                <div>
+                                    <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-amber-100 text-amber-800">កំពត</span>
+                                    <h4 class="font-bold text-sm mt-2">ម្រេចកំពតធម្មជាតិ MSN (500g)</h4>
+                                    <p class="text-xs text-slate-500 mt-1">60,000 ៛ • 5.00 PV</p>
+                                </div>
+                                <button onclick="showToast('បានជ្រើសរើស ម្រេចកំពត (5 PV)')" class="mt-3 w-full py-2 rounded-xl bg-blue-600 text-white text-xs font-bold hover:bg-blue-700">ទិញឥឡូវ</button>
+                            </div>
+                            <div class="p-4 rounded-2xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 flex flex-col justify-between">
+                                <div>
+                                    <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-blue-100 text-blue-800">មណ្ឌលគិរី</span>
+                                    <h4 class="font-bold text-sm mt-2">ទឹកឃ្មុំព្រៃធម្មជាតិ MSN (1L)</h4>
+                                    <p class="text-xs text-slate-500 mt-1">72,000 ៛ • 6.00 PV</p>
+                                </div>
+                                <button onclick="showToast('បានជ្រើសរើស ទឹកឃ្មុំព្រៃ (6 PV)')" class="mt-3 w-full py-2 rounded-xl bg-blue-600 text-white text-xs font-bold hover:bg-blue-700">ទិញឥឡូវ</button>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- TAB 8: INVESTORS -->
+                <section id="tab-investors" class="tab-content hidden space-y-4">
+                    <div class="bg-white dark:bg-slate-900 p-6 rounded-2xl border border-slate-200 dark:border-slate-800 space-y-4">
+                        <h3 class="text-xl font-extrabold">ភាគហ៊ុនិក & MSN-ACC (២,០០០,០០០ ហ៊ុន | $20/ហ៊ុន)</h3>
+                        <div class="flex justify-between text-sm font-semibold">
+                            <span>៦៥% មូលធនបញ្ញា (ស្ថាបនិក)</span>
+                            <span>៣៥% មូលនិធិវិនិយោគ (Investment Pool)</span>
+                        </div>
+                        <div class="w-full h-4 rounded-full overflow-hidden flex bg-slate-200 dark:bg-slate-800">
+                            <div class="bg-blue-700 h-full" style="width: 65%"></div>
+                            <div class="bg-amber-400 h-full" style="width: 35%"></div>
+                        </div>
+                        <p class="text-xs text-slate-500 dark:text-slate-400">* តម្លៃភាគហ៊ុនវាយតម្លៃប្រចាំឆ្នាំផ្អែកលើ GMV, ប្រាក់ចំណេញសុទ្ធ, ស្ដុកតូចសកម្ម និងសវនកម្មផ្ទៃក្នុង/ឯករាជ្យ។</p>
+                    </div>
+                </section>
+
+                <!-- TAB 9: REPORTS -->
+                <section id="tab-reports" class="tab-content hidden space-y-4">
+                    <div class="bg-white dark:bg-slate-900 p-6 rounded-2xl border border-slate-200 dark:border-slate-800 space-y-4">
+                        <h3 class="text-xl font-extrabold">របាយការណ៍ស្តង់ដារ ISO & ESG</h3>
+                        <p class="text-sm text-slate-600 dark:text-slate-300">ត្រៀមសម្រាប់សវនកម្មផ្ទៃក្នុង សវនកម្មឯករាជ្យ និងការបោះពុម្ពរបាយការណ៍ប្រចាំត្រីមាស/ប្រចាំឆ្នាំ។</p>
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 text-sm">
+                            <div class="p-4 rounded-xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800">
+                                <div class="font-bold text-emerald-800 dark:text-emerald-300">ISO-27001 Ready</div>
+                                <div class="text-xs text-slate-600 dark:text-slate-400 mt-1">សុវត្ថិភាពទិន្នន័យសមាជិក & e-KYC</div>
+                            </div>
+                            <div class="p-4 rounded-xl bg-blue-50 dark:bg-blue-950/40 border border-blue-200 dark:border-blue-800">
+                                <div class="font-bold text-blue-800 dark:text-blue-300">Double-Entry Accounting</div>
+                                <div class="text-xs text-slate-600 dark:text-slate-400 mt-1">តម្លាភាពគណនេយ្យទ្វេភាគ</div>
+                            </div>
+                            <div class="p-4 rounded-xl bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-800">
+                                <div class="font-bold text-amber-800 dark:text-amber-300">ESG Social Impact</div>
+                                <div class="text-xs text-slate-600 dark:text-slate-400 mt-1">មូលនិធិសង្គម & អប់រំកុមារ ១០%</div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </main>
+        </div>
+    </div>
+
+    <!-- QR Code Modal -->
+    <div id="qrModal" onclick="if(event.target === this) closeQrModal()" class="fixed inset-0 bg-slate-950/60 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
+        <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-2xl max-w-sm w-full p-6 text-center shadow-2xl space-y-4">
+            <div class="flex items-center justify-between">
+                <span class="font-extrabold text-base">QR Code សមាជិកផ្លូវការ</span>
+                <button onclick="closeQrModal()" class="text-slate-400 hover:text-slate-700 dark:hover:text-white"><i class="fa-solid fa-xmark text-lg"></i></button>
+            </div>
+            <p class="text-xs text-slate-500">ស្កេនដើម្បីកត់ត្រាការទិញ-លក់ និងទទួលពិន្ទុ PV ស្វ័យប្រវត្តិ</p>
+            <div class="bg-white p-4 rounded-2xl border-2 border-dashed border-blue-500 inline-flex">
+                <svg viewBox="0 0 140 140" width="140" height="140" aria-label="MSN Member QR Code">
+                    <rect x="6" y="6" width="38" height="38" fill="none" stroke="#1e3a8a" stroke-width="6"/>
+                    <rect x="15" y="15" width="20" height="20" fill="#1e3a8a"/>
+                    <rect x="96" y="6" width="38" height="38" fill="none" stroke="#1e3a8a" stroke-width="6"/>
+                    <rect x="105" y="15" width="20" height="20" fill="#1e3a8a"/>
+                    <rect x="6" y="96" width="38" height="38" fill="none" stroke="#1e3a8a" stroke-width="6"/>
+                    <rect x="15" y="105" width="20" height="20" fill="#1e3a8a"/>
+                    <g fill="#0f172a">
+                        <rect x="56" y="10" width="10" height="10"/><rect x="74" y="10" width="10" height="20"/>
+                        <rect x="56" y="30" width="12" height="12"/><rect x="12" y="58" width="16" height="10"/>
+                        <rect x="40" y="56" width="24" height="12"/><rect x="74" y="56" width="18" height="10"/>
+                        <rect x="104" y="56" width="24" height="12"/><rect x="56" y="80" width="12" height="22"/>
+                        <rect x="80" y="78" width="14" height="14"/><rect x="106" y="82" width="22" height="10"/>
+                        <rect x="58" y="114" width="24" height="14"/><rect x="96" y="108" width="14" height="20"/>
+                        <rect x="118" y="116" width="12" height="12"/>
+                    </g>
+                </svg>
+            </div>
+            <div>
+                <div id="qrMemberCodeText" class="font-extrabold text-lg text-blue-700 dark:text-blue-400">MSN-000168</div>
+                <div class="text-xs text-slate-500">e-KYC Verified • Sponsor: MSN-000012</div>
+            </div>
+            <button onclick="closeQrModal()" class="w-full py-2.5 rounded-xl navy-gradient text-white text-sm font-bold">បិទផ្ទាំង</button>
+        </div>
+    </div>
+
+
+    <!-- Auth Modal (Login / Register / Forgot Password / Reset Password) -->
+    <div id="authModal" onclick="if(event.target === this) MSNAuth.closeModal()" class="fixed inset-0 bg-slate-950/60 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
+        <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-2xl max-w-md w-full p-6 shadow-2xl space-y-4">
+            <div class="flex items-center justify-between">
+                <div>
+                    <h3 class="font-extrabold text-lg text-slate-900 dark:text-white">គណនីសមាជិក MSN</h3>
+                    <p class="text-xs text-slate-500">រក្សាទុកទិន្នន័យទៅកាន់ SQLite Database & Session</p>
+                </div>
+                <button onclick="MSNAuth.closeModal()" class="text-slate-400 hover:text-slate-700 dark:hover:text-white"><i class="fa-solid fa-xmark text-lg"></i></button>
+            </div>
+
+            <div class="grid grid-cols-3 gap-1.5 p-1 rounded-xl bg-slate-100 dark:bg-slate-800 text-xs font-bold">
+                <button id="authTab-login" onclick="MSNAuth.switchAuthMode('login')" class="py-2 rounded-lg bg-blue-600 text-white">ចូលប្រព័ន្ធ</button>
+                <button id="authTab-register" onclick="MSNAuth.switchAuthMode('register')" class="py-2 rounded-lg">ចុះឈ្មោះ</button>
+                <button id="authTab-forgot" onclick="MSNAuth.switchAuthMode('forgot')" class="py-2 rounded-lg">ភ្លេចពាក្យសម្ងាត់</button>
+            </div>
+
+            <div id="authModalMessage" class="hidden"></div>
+
+            <!-- Login Form -->
+            <form id="authForm-login" onsubmit="MSNAuth.handleLogin(event)" class="space-y-3 text-xs">
+                <div>
+                    <label class="block font-bold mb-1">អ៊ីមែល</label>
+                    <input id="loginEmail" type="email" required placeholder="member@msn.kh" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800">
+                </div>
+                <div>
+                    <label class="block font-bold mb-1">ពាក្យសម្ងាត់</label>
+                    <input id="loginPassword" type="password" required placeholder="••••••••" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800">
+                </div>
+                <button type="submit" class="w-full py-2.5 rounded-xl navy-gradient text-white font-extrabold">ចូលប្រព័ន្ធ</button>
+            </form>
+
+            <!-- Register Form -->
+            <form id="authForm-register" onsubmit="MSNAuth.handleRegister(event)" class="hidden space-y-3 text-xs">
+                <div>
+                    <label class="block font-bold mb-1">ឈ្មោះពេញ (បង្ហាញដូច Facebook)</label>
+                    <input id="regFullName" type="text" required placeholder="ឧ. សុខា ចាន់" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800">
+                </div>
+                <div>
+                    <label class="block font-bold mb-1">អ៊ីមែល</label>
+                    <input id="regEmail" type="email" required placeholder="sokha@example.com" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800">
+                </div>
+                <div class="grid grid-cols-2 gap-2.5">
+                    <div>
+                        <label class="block font-bold mb-1">លេខទូរសព្ទ</label>
+                        <input id="regPhone" type="text" placeholder="012 345 678" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800">
+                    </div>
+                    <div>
+                        <label class="block font-bold mb-1">រាជធានី-ខេត្ត</label>
+                        <select id="regProvince" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800"></select>
+                    </div>
+                </div>
+                <div>
+                    <label class="block font-bold mb-1">ពាក្យសម្ងាត់ (យ៉ាងហោច ៨ តួអក្សរ)</label>
+                    <input id="regPassword" type="password" minlength="8" required placeholder="••••••••" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800">
+                </div>
+                <button type="submit" class="w-full py-2.5 rounded-xl gold-gradient text-slate-950 font-extrabold">បង្កើតគណនីថ្មី</button>
+            </form>
+
+            <!-- Forgot Password Form -->
+            <form id="authForm-forgot" onsubmit="MSNAuth.handleForgotPassword(event)" class="hidden space-y-3 text-xs">
+                <p class="text-slate-500">បញ្ចូលអ៊ីមែលដែលបានចុះឈ្មោះ ដើម្បីបង្កើត Token កំណត់ពាក្យសម្ងាត់ថ្មី (សុពលភាព ១៥ នាទី)។</p>
+                <div>
+                    <label class="block font-bold mb-1">អ៊ីមែល</label>
+                    <input id="forgotEmail" type="email" required placeholder="sokha@example.com" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800">
+                </div>
+                <button type="submit" class="w-full py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-extrabold">ផ្ញើសំណើកំណត់ឡើងវិញ</button>
+                <button type="button" onclick="MSNAuth.switchAuthMode('reset')" class="w-full py-2 rounded-xl border border-slate-300 dark:border-slate-700 font-bold">មាន Token រួចហើយ? កំណត់ពាក្យសម្ងាត់ថ្មី</button>
+            </form>
+
+            <!-- Reset Password Form -->
+            <form id="authForm-reset" onsubmit="MSNAuth.handleResetPassword(event)" class="hidden space-y-3 text-xs">
+                <div>
+                    <label class="block font-bold mb-1">Reset Token</label>
+                    <input id="resetToken" type="text" required placeholder="បិទភ្ជាប់ Token" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 font-mono">
+                </div>
+                <div>
+                    <label class="block font-bold mb-1">ពាក្យសម្ងាត់ថ្មី (យ៉ាងហោច ៨ តួអក្សរ)</label>
+                    <input id="resetNewPassword" type="password" minlength="8" required placeholder="••••••••" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800">
+                </div>
+                <button type="submit" class="w-full py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold">រក្សាទុកពាក្យសម្ងាត់ថ្មី</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Toast -->
+    <div id="toast" class="fixed bottom-5 right-5 z-50 hidden transform transition-all duration-300 translate-y-4 opacity-0">
+        <div id="toastMsg" class="px-4 py-3 rounded-xl bg-slate-900 text-white text-xs font-bold shadow-xl border border-slate-700"></div>
+    </div>
+
+        <!-- Data Files -->
+    <script src="js/data/provinces.js"></script>
+    <script src="js/data/rules-and-lessons.js"></script>
+    <script src="js/data/i18n.js"></script>
+
+    <!-- Feature Modules -->
+    <script src="js/modules/governance.js"></script>
+    <script src="js/modules/academy.js"></script>
+    <script src="js/modules/rules-calculator.js"></script>
+    <script src="js/modules/ai-copilot.js"></script>
+    <script src="js/modules/auth.js"></script>
+    <script src="js/modules/ui.js"></script>
+
+    <!-- App Bootstrap -->
+    <script src="js/app.js"></script>
+</body>
+</html>
