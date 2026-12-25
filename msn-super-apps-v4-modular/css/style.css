@@ -1,0 +1,50 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Kantumruy+Pro:wght@400;500;600;700&display=swap');
+
+:root {
+    font-family: 'Kantumruy Pro', 'Inter', system-ui, sans-serif;
+}
+
+.navy-gradient {
+    background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 60%, #1d4ed8 100%);
+}
+
+.gold-gradient {
+    background: linear-gradient(135deg, #f59e0b 0%, #fbbf24 100%);
+}
+
+.tree-line {
+    position: relative;
+    padding-left: 1.25rem;
+    border-left: 2px solid #cbd5e1;
+}
+
+.dark .tree-line {
+    border-left-color: #334155;
+}
+
+.tree-node::before {
+    content: '';
+    position: absolute;
+    left: -1.25rem;
+    top: 1.1rem;
+    width: 1rem;
+    height: 2px;
+    background: #cbd5e1;
+}
+
+.dark .tree-node::before {
+    background: #334155;
+}
+
+.chat-scroll::-webkit-scrollbar {
+    width: 6px;
+}
+
+.chat-scroll::-webkit-scrollbar-thumb {
+    background: #cbd5e1;
+    border-radius: 999px;
+}
+
+.dark .chat-scroll::-webkit-scrollbar-thumb {
+    background: #334155;
+}
