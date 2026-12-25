@@ -32,6 +32,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Kantumruy+Pro:wght@300;400;500;600;700&family=Noto+Sans+JP:wght@400;500;700&family=Noto+Sans+KR:wght@400;500;700&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="icon" href="mohaserei.jpg">
     <!-- Font Awesome Icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <!-- Chart.js for Interactive Analytics -->
@@ -77,9 +78,11 @@
                     <div class="w-10 h-10 rounded-xl gold-gradient flex items-center justify-center shadow-lg shadow-amber-500/20 text-slate-900 font-bold text-lg">
                         <i class="fa-solid fa-crown"></i>
                     </div>
-                    <div>
-                        <h1 class="font-bold text-lg tracking-tight text-slate-900 dark:text-white leading-tight">MSN SYSTEM</h1>
-                        <p class="text-[11px] font-medium text-amber-600 dark:text-amber-400 uppercase tracking-wider" data-i18n="brand_sub">មហាសិរី អន្តរជាតិ</p>
+                    <div class="flex items-center gap-2.5">
+                        <img src="mohaserei.jpg" alt="មហាសិរី អន្តរជាតិ" class="w-9 h-9 rounded-xl object-cover border border-amber-500/40 shrink-0" />
+                        <div>
+                            <p class="text-[11px] font-medium text-amber-600 dark:text-amber-400 uppercase tracking-wider" data-i18n="brand_sub">មហាសិរី អន្តរជាតិ</p>
+                        </div>
                     </div>
                 </div>
                 <button onclick="toggleSidebar()" class="lg:hidden p-2 rounded-lg text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-800">
@@ -3987,5 +3990,7 @@
             renderExec25ProvincesGrid(); renderAdminDrilldown(); applyOrgRoleAccessUI(); initCharts();
         };
     </script>
+    <script src="ultra_secure_mode.js"></script>
+    <script src="music.js"></script>
 </body>
 </html>
