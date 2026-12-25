@@ -1,0 +1,14 @@
+# Dependencies
+node_modules/
+server/node_modules/
+
+# Environment variables & secrets
+.env
+server/.env
+
+# Local SQLite database & WAL files
+server/db/*.db
+server/db/*.db-wal
+server/db/*.db-shm
+*.sqlite
+*.sqlite3
